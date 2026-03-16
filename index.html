@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>OSN Mastery by sflhmd</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Halaman Utama -->
+        <div id="home-screen" class="screen active">
+            <div class="header">
+                <h1 class="title">OSN Mastery</h1>
+                <p class="subtitle">by sflhmd</p>
+                <div class="divider"></div>
+            </div>
+            
+            <div class="content">
+                <div class="card" onclick="showSubjects('informatika')">
+                    <div class="card-content">
+                        <div class="icon-container" style="background: rgba(59,130,246,0.1);">
+                            <span class="icon">💻</span>
+                        </div>
+                        <div class="card-text">
+                            <h3>Informatika</h3>
+                            <p>120+ soal • 4 tingkat</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card" onclick="showSubjects('biologi')">
+                    <div class="card-content">
+                        <div class="icon-container" style="background: rgba(16,185,129,0.1);">
+                            <span class="icon">🧬</span>
+                        </div>
+                        <div class="card-text">
+                            <h3>Biologi</h3>
+                            <p>150+ soal • 4 tingkat</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card" onclick="showStats()">
+                    <div class="card-content">
+                        <div class="icon-container" style="background: rgba(139,92,246,0.1);">
+                            <span class="icon">📊</span>
+                        </div>
+                        <div class="card-text">
+                            <h3>Statistik</h3>
+                            <p>Progress belajarmu</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" onclick="showChatbot()">
+                    <div class="card-content">
+                        <div class="icon-container" style="background: rgba(236,72,153,0.1);">
+                            <span class="icon">🤖</span>
+                        </div>
+                        <div class="card-text">
+                            <h3>AI Mentor</h3>
+                            <p>Tanya apapun tentang OSN</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Halaman Pilih Tingkat -->
+        <div id="subjects-screen" class="screen">
+            <div class="header">
+                <button class="back-btn" onclick="goBack()">←</button>
+                <h2 id="subject-title" class="screen-title">Informatika</h2>
+                <div class="divider small"></div>
+            </div>
+            
+            <div class="content">
+                <div class="level-card" onclick="startQuiz('seleksi')">
+                    <h3>Tingkat Seleksi</h3>
+                    <p>30 soal • Waktu: 45 menit</p>
+                </div>
+                <div class="level-card" onclick="startQuiz('kecamatan')">
+                    <h3>Tingkat Kecamatan</h3>
+                    <p>40 soal • Waktu: 60 menit</p>
+                </div>
+                <div class="level-card" onclick="startQuiz('provinsi')">
+                    <h3>Tingkat Provinsi</h3>
+                    <p>50 soal • Waktu: 90 menit</p>
+                </div>
+                <div class="level-card" onclick="startQuiz('nasional')">
+                    <h3>Tingkat Nasional</h3>
+                    <p>60 soal • Waktu: 120 menit</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Halaman Quiz -->
+        <div id="quiz-screen" class="screen">
+            <div class="header">
+                <button class="back-btn" onclick="goBack()">←</button>
+                <h2 class="screen-title">Soal <span id="current-question">1</span>/<span id="total-questions">10</span></h2>
+                <div class="timer" id="timer">00:00</div>
+            </div>
+            
+            <div class="quiz-container">
+                <div class="question-card">
+                    <p id="question-text">Loading soal...</p>
+                </div>
+                
+                <div class="options-container" id="options">
+                    <!-- Options akan diisi JavaScript -->
+                </div>
+                
+                <button class="next-btn" id="next-btn" onclick="nextQuestion()">Selanjutnya →</button>
+            </div>
+
+            <!-- Chatbot Mini -->
+            <div class="chatbot-mini" id="chatbot-mini">
+                <div class="chat-header" onclick="toggleChat()">
+                    <span>🤖 AI Mentor</span>
+                    <span id="chat-toggle">▼</span>
+                </div>
+                <div class="chat-body" id="chat-body">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message ai">
+                            <p>Halo Kak! Ada yang bisa saya bantu tentang soal ini? 😊</p>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <input type="text" id="chat-input" placeholder="Tanya AI Mentor..." onkeypress="if(event.key==='Enter') sendMessage()">
+                        <button onclick="sendMessage()">Kirim</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Halaman Chatbot Full -->
+        <div id="chatbot-screen" class="screen">
+            <div class="header">
+                <button class="back-btn" onclick="goBack()">←</button>
+                <h2 class="screen-title">AI Mentor</h2>
+                <div class="divider small"></div>
+            </div>
+            
+            <div class="chat-full-container">
+                <div class="chat-messages-full" id="chat-messages-full">
+                    <div class="message ai">
+                        <p>Halo Kak! Saya AI Mentor dari sflhmd. Ada yang bisa saya bantu tentang persiapan OSN? 😊</p>
+                    </div>
+                </div>
+                <div class="chat-input-full">
+                    <input type="text" id="chat-full-input" placeholder="Ketik pesan..." onkeypress="if(event.key==='Enter') sendFullMessage()">
+                    <button onclick="sendFullMessage()">Kirim</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Halaman Statistik -->
+        <div id="stats-screen" class="screen">
+            <div class="header">
+                <button class="back-btn" onclick="goBack()">←</button>
+                <h2 class="screen-title">Statistik</h2>
+                <div class="divider small"></div>
+            </div>
+            
+            <div class="content">
+                <div class="stats-card">
+                    <h3>Total Latihan</h3>
+                    <p class="stats-number" id="total-latihan">47</p>
+                </div>
+                <div class="stats-card">
+                    <h3>Rata-rata Nilai</h3>
+                    <p class="stats-number" id="rata-nilai">82%</p>
+                </div>
+                <div class="stats-card">
+                    <h3>Streak</h3>
+                    <p class="stats-number" id="streak">7 hari</p>
+                </div>
+                
+                <h3 style="margin-top: 30px; color: #F1F5F9;">Riwayat Latihan</h3>
+                <div class="history-list" id="history-list">
+                    <!-- Riwayat akan diisi JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
